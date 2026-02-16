@@ -1,0 +1,21 @@
+<div class="container">
+  <h2>Crear nueva serie</h2>
+  <form [formGroup]="serieForm" (ngSubmit)="submitForm()">
+    <label>
+      Titulo:
+      <input formControlName="title">
+    </label>
+    <label>
+      Canal:
+      <input formControlName="channel">
+    </label>
+    <label>
+      Valoración:
+      <input type="number" formControlName="rating">
+    </label>
+    <button type="submit" [disabled]="!serieForm.valid">Crear serie</button>
+  </form>
+  @if (message()) {
+  <p class="message">{{ message() }}</p>
+  }
+</div>
